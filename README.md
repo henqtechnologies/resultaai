@@ -6,6 +6,8 @@ Plataforma SaaS multiempresa para vender resultados operacionais de pequenas emp
 
 O primeiro serviço do MVP é **Atendimento com Agendamento**: um agente responde contatos, consulta a base de conhecimento, qualifica leads, sugere horários, cria agendamentos e registra resultados.
 
+Para entender a organização técnica, consulte [ARQUITETURA.md](./ARQUITETURA.md).
+
 ## Principais recursos
 
 - Dashboard com agendamentos, leads, faturamento estimado e comparação mensal.
