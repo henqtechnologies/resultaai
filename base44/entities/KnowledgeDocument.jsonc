@@ -1,0 +1,87 @@
+{
+    "name": "KnowledgeDocument",
+    "type": "object",
+    "properties": {
+        "organization_id": {
+            "type": "string"
+        },
+        "titulo": {
+            "type": "string"
+        },
+        "conteudo": {
+            "type": "string"
+        },
+        "categoria": {
+            "type": "string",
+            "enum": [
+                "faq",
+                "servicos",
+                "precos",
+                "politicas",
+                "outro"
+            ],
+            "enumColors": [
+                "blue",
+                "purple",
+                "yellow",
+                "gray",
+                "gray"
+            ]
+        }
+    },
+    "required": [
+        "organization_id",
+        "titulo",
+        "conteudo"
+    ],
+    "rls": {
+        "read": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "create": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "update": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "delete": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,122 @@
+{
+    "name": "Contact",
+    "type": "object",
+    "properties": {
+        "organization_id": {
+            "type": "string"
+        },
+        "nome": {
+            "type": "string"
+        },
+        "telefone": {
+            "type": "string"
+        },
+        "email": {
+            "type": "string"
+        },
+        "origem": {
+            "type": "string",
+            "enum": [
+                "whatsapp",
+                "instagram",
+                "site",
+                "indicacao",
+                "telefone"
+            ],
+            "enumColors": [
+                "green",
+                "pink",
+                "blue",
+                "purple",
+                "gray"
+            ]
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "novo",
+                "qualificado",
+                "agendado",
+                "cliente",
+                "perdido"
+            ],
+            "enumColors": [
+                "gray",
+                "blue",
+                "yellow",
+                "green",
+                "red"
+            ]
+        },
+        "interesse": {
+            "type": "string"
+        },
+        "urgencia": {
+            "type": "string",
+            "enum": [
+                "baixa",
+                "media",
+                "alta"
+            ],
+            "enumColors": [
+                "gray",
+                "yellow",
+                "red"
+            ]
+        }
+    },
+    "required": [
+        "organization_id",
+        "nome"
+    ],
+    "rls": {
+        "read": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "create": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "update": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "delete": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        }
+    }
+}

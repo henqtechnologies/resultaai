@@ -1,0 +1,131 @@
+{
+    "name": "ResultEvent",
+    "type": "object",
+    "properties": {
+        "organization_id": {
+            "type": "string"
+        },
+        "tipo": {
+            "type": "string",
+            "enum": [
+                "agendamento_confirmado",
+                "lead_qualificado",
+                "relatorio_entregue"
+            ],
+            "enumColors": [
+                "green",
+                "blue",
+                "purple"
+            ]
+        },
+        "contato_nome": {
+            "type": "string"
+        },
+        "evidencia_descricao": {
+            "type": "string"
+        },
+        "conversation_id": {
+            "type": "string"
+        },
+        "appointment_id": {
+            "type": "string"
+        },
+        "valor_unitario": {
+            "type": "number"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "pendente",
+                "confirmado",
+                "contestado",
+                "cobrado"
+            ],
+            "enumColors": [
+                "yellow",
+                "green",
+                "red",
+                "blue"
+            ]
+        },
+        "data_ocorrencia": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "data_fim_contestacao": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "contestacao_motivo": {
+            "type": "string"
+        },
+        "contestado_em": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "invoice_id": {
+            "type": "string"
+        },
+        "idempotency_key": {
+            "type": "string"
+        },
+        "agente": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "organization_id",
+        "tipo",
+        "data_ocorrencia"
+    ],
+    "rls": {
+        "read": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "create": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "update": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "delete": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        }
+    }
+}

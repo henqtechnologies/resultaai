@@ -1,0 +1,95 @@
+{
+    "name": "Organization",
+    "type": "object",
+    "properties": {
+        "nome": {
+            "type": "string"
+        },
+        "nicho": {
+            "type": "string"
+        },
+        "horario_funcionamento": {
+            "type": "string"
+        },
+        "tom_de_voz": {
+            "type": "string"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "ativo",
+                "pausado",
+                "trial"
+            ],
+            "enumColors": [
+                "green",
+                "red",
+                "blue"
+            ]
+        },
+        "plano": {
+            "type": "string",
+            "enum": [
+                "essencial",
+                "crescimento",
+                "escala"
+            ],
+            "enumColors": [
+                "gray",
+                "blue",
+                "purple"
+            ]
+        },
+        "custo_funcionario_equivalente": {
+            "type": "number"
+        },
+        "valor_minimo_mensal": {
+            "type": "number"
+        },
+        "precos": {
+            "type": "object"
+        },
+        "observacoes": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "nome"
+    ],
+    "rls": {
+        "read": {
+            "$or": [
+                {
+                    "id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "create": {
+            "user_condition": {
+                "role": "admin"
+            }
+        },
+        "update": {
+            "$or": [
+                {
+                    "id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "delete": {
+            "user_condition": {
+                "role": "admin"
+            }
+        }
+    }
+}

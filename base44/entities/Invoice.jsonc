@@ -1,0 +1,98 @@
+{
+    "name": "Invoice",
+    "type": "object",
+    "properties": {
+        "organization_id": {
+            "type": "string"
+        },
+        "periodo": {
+            "type": "string"
+        },
+        "periodo_inicio": {
+            "type": "string"
+        },
+        "periodo_fim": {
+            "type": "string"
+        },
+        "itens": {
+            "type": "array",
+            "items": {
+                "type": "object"
+            }
+        },
+        "total": {
+            "type": "number"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "aberta",
+                "paga",
+                "atrasada"
+            ],
+            "enumColors": [
+                "yellow",
+                "green",
+                "red"
+            ]
+        },
+        "resumo_texto": {
+            "type": "string"
+        },
+        "totais": {
+            "type": "object"
+        },
+        "gerada_em": {
+            "type": "string",
+            "format": "date-time"
+        }
+    },
+    "required": [
+        "organization_id",
+        "periodo",
+        "total"
+    ],
+    "rls": {
+        "read": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "create": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "update": {
+            "$or": [
+                {
+                    "data.organization_id": "{{user.data.organization_id}}"
+                },
+                {
+                    "user_condition": {
+                        "role": "admin"
+                    }
+                }
+            ]
+        },
+        "delete": {
+            "user_condition": {
+                "role": "admin"
+            }
+        }
+    }
+}
